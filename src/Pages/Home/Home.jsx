@@ -139,7 +139,7 @@ const categories = [
 
 const SITE_URL = "https://www.trendbloghub.com";
 
-const homeSchema = {
+const organizationSchema = {
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -149,12 +149,17 @@ const homeSchema = {
       url: `${SITE_URL}/`,
       logo: {
         "@type": "ImageObject",
-        "@id": `${SITE_URL}/#logo`,
         url: `${SITE_URL}/logo.png`,
         width: 512,
         height: 512,
       },
     },
+  ],
+};
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
     {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
@@ -172,6 +177,12 @@ const homeSchema = {
         "query-input": "required name=search_term_string",
       },
     },
+  ],
+};
+
+const webpageSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
     {
       "@type": "WebPage",
       "@id": `${SITE_URL}/#webpage`,
@@ -308,8 +319,19 @@ const Home = () => {
           content={window.location.origin + "/"}
         />
 
+        {/* Organization structured data */}
         <script type="application/ld+json">
-          {JSON.stringify(homeSchema)}
+          {JSON.stringify(organizationSchema)}
+        </script>
+
+        {/* WebSite structured data */}
+        <script type="application/ld+json">
+          {JSON.stringify(websiteSchema)}
+        </script>
+
+        {/* WebPage structured data */}
+        <script type="application/ld+json">
+          {JSON.stringify(webpageSchema)}
         </script>
       </Helmet>
 
