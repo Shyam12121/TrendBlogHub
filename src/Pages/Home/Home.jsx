@@ -137,6 +137,59 @@ const categories = [
   },
 ];
 
+const SITE_URL = "https://www.trendbloghub.com";
+
+const homeSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: "TrendBlogHub",
+      url: `${SITE_URL}/`,
+      logo: {
+        "@type": "ImageObject",
+        "@id": `${SITE_URL}/#logo`,
+        url: `${SITE_URL}/logo.png`,
+        width: 512,
+        height: 512,
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: "TrendBlogHub",
+      description:
+        "Share your ideas with a wider audience. A publishing platform for writers and brands with trending articles on tech, AI, business, health and travel.",
+      inLanguage: "en",
+      publisher: {
+        "@id": `${SITE_URL}/#organization`,
+      },
+      potentialAction: {
+        "@type": "SearchAction",
+        target: `${SITE_URL}/search?q={search_term_string}`,
+        "query-input": "required name=search_term_string",
+      },
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/#webpage`,
+      url: `${SITE_URL}/`,
+      name: "TrendBlogHub - Where Trending Ideas Get Published",
+      description:
+        "Discover useful articles, ideas and insights across technology, health, business, finance, lifestyle, education and entertainment at TrendBlogHub.",
+      isPartOf: {
+        "@id": `${SITE_URL}/#website`,
+      },
+      about: {
+        "@id": `${SITE_URL}/#organization`,
+      },
+      inLanguage: "en",
+    },
+  ],
+};
+
 // ==========================================
 // HOME COMPONENT
 // ==========================================
@@ -145,28 +198,7 @@ const Home = () => {
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  const websiteSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "TrendBlogHub",
-    url: window.location.origin,
-    description:
-      "Discover useful information, fresh perspectives, ideas and insights across technology, health, business, finance, lifestyle, education and entertainment.",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${window.location.origin}/search?q={search_term_string}`,
-      "query-input": "required name=search_term_string",
-    },
-  };
 
-  const organizationSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "TrendBlogHub",
-    url: window.location.origin,
-    description:
-      "A growing publishing platform where writers, professionals, creators, businesses, and readers share and discover useful information.",
-  };
 
   // ------------------------------------------
   // LOAD PUBLISHED BLOGS FROM BACKEND
@@ -277,31 +309,16 @@ const Home = () => {
         />
 
         <script type="application/ld+json">
-          {JSON.stringify(websiteSchema)}
-        </script>
-
-        <script type="application/ld+json">
-          {JSON.stringify(organizationSchema)}
+          {JSON.stringify(homeSchema)}
         </script>
       </Helmet>
 
-            <SEO
+      <SEO
         title="TrendBlogHub – Discover Ideas, Insights & Trending Topics"
         description="Discover useful articles, ideas and insights across technology, health, business, finance, lifestyle, education and entertainment at TrendBlogHub."
         keywords="trending blog, multi-category blog, technology health finance articles, guest blogging platform"
         url="/"
-        image="https://www.trendbloghub.com/logo.png" // 👈 YAHAN CHANGE KARO (public/logo.png ka URL)
-        schema={{
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          name: "TrendBlogHub",
-          url: "https://trendbloghub.com/",
-          potentialAction: {
-            "@type": "SearchAction",
-            target: "https://trendbloghub.com/?s={search_term_string}",
-            "query-input": "required name=search_term_string",
-          },
-        }}
+        image="https://www.trendbloghub.com/logo.png"
       />
 
 
