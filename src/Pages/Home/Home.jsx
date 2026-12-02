@@ -137,70 +137,6 @@ const categories = [
   },
 ];
 
-const SITE_URL = "https://www.trendbloghub.com";
-
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/#organization`,
-      name: "TrendBlogHub",
-      url: `${SITE_URL}/`,
-      logo: {
-        "@type": "ImageObject",
-        url: `${SITE_URL}/logo.png`,
-        width: 512,
-        height: 512,
-      },
-    },
-  ],
-};
-
-const websiteSchema = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": `${SITE_URL}/#website`,
-      url: `${SITE_URL}/`,
-      name: "TrendBlogHub",
-      description:
-        "Share your ideas with a wider audience. A publishing platform for writers and brands with trending articles on tech, AI, business, health and travel.",
-      inLanguage: "en",
-      publisher: {
-        "@id": `${SITE_URL}/#organization`,
-      },
-      potentialAction: {
-        "@type": "SearchAction",
-        target: `${SITE_URL}/search?q={search_term_string}`,
-        "query-input": "required name=search_term_string",
-      },
-    },
-  ],
-};
-
-const webpageSchema = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebPage",
-      "@id": `${SITE_URL}/#webpage`,
-      url: `${SITE_URL}/`,
-      name: "TrendBlogHub - Where Trending Ideas Get Published",
-      description:
-        "Discover useful articles, ideas and insights across technology, health, business, finance, lifestyle, education and entertainment at TrendBlogHub.",
-      isPartOf: {
-        "@id": `${SITE_URL}/#website`,
-      },
-      about: {
-        "@id": `${SITE_URL}/#organization`,
-      },
-      inLanguage: "en",
-    },
-  ],
-};
-
 // ==========================================
 // HOME COMPONENT
 // ==========================================
@@ -209,6 +145,51 @@ const Home = () => {
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  
+const SITE_URL = "https://www.trendbloghub.com";
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": `${SITE_URL}/#organization`,
+  name: "TrendBlogHub",
+  url: `${SITE_URL}/`,
+  logo: {
+    "@type": "ImageObject",
+    url: `${SITE_URL}/logo.png`,
+    width: 512,
+    height: 512,
+  },
+};
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  url: `${SITE_URL}/`,
+  name: "TrendBlogHub",
+  description:
+    "Share your ideas with a wider audience. A publishing platform for writers and brands with trending articles on tech, AI, business, health and travel.",
+  inLanguage: "en",
+  publisher: {
+    "@id": `${SITE_URL}/#organization`,
+  },
+};
+
+const webpageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": `${SITE_URL}/#webpage`,
+  url: `${SITE_URL}/`,
+  name: "TrendBlogHub - Where Trending Ideas Get Published",
+  isPartOf: {
+    "@id": `${SITE_URL}/#website`,
+  },
+  about: {
+    "@id": `${SITE_URL}/#organization`,
+  },
+  inLanguage: "en",
+};
 
 
   // ------------------------------------------
@@ -319,28 +300,26 @@ const Home = () => {
           content={window.location.origin + "/"}
         />
 
-        {/* Organization structured data */}
         <script type="application/ld+json">
           {JSON.stringify(organizationSchema)}
         </script>
 
-        {/* WebSite structured data */}
         <script type="application/ld+json">
           {JSON.stringify(websiteSchema)}
         </script>
 
-        {/* WebPage structured data */}
         <script type="application/ld+json">
           {JSON.stringify(webpageSchema)}
         </script>
       </Helmet>
 
-      <SEO
+            <SEO
         title="TrendBlogHub – Discover Ideas, Insights & Trending Topics"
         description="Discover useful articles, ideas and insights across technology, health, business, finance, lifestyle, education and entertainment at TrendBlogHub."
         keywords="trending blog, multi-category blog, technology health finance articles, guest blogging platform"
         url="/"
-        image="https://www.trendbloghub.com/logo.png"
+        image="https://www.trendbloghub.com/logo.png" // 👈 YAHAN CHANGE KARO (public/logo.png ka URL)
+
       />
 
 
